@@ -8,52 +8,104 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <img src="foto.jpg" alt="Foto profil Franchisco Dabutar" class="foto-profil">
-        <h1>Franchisco Dabutar</h1>
-        <p>Mahasiswa Sistem Informasi — Universitas Ahmad Dahlan</p>
-        <nav>
-            <ul>
+    <header class="site-header">
+        <div class="container navbar">
+            <a class="logo" href="index.html">Frans</a>
+            <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Buka atau tutup menu">
+            <label for="menu-toggle" class="hamburger">&#9776;</label>
+            <nav class="menu" aria-label="Menu utama">
+                <ul>
+                    <li><a href="index.html" aria-current="page">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="kotak hero">
+            <img src="foto.jpg" alt="Foto profil Franchisco Dabutar" class="foto-profil">
+            <h1>Franchisco Dabutar</h1>
+            <p class="sub">Mahasiswa Sistem Informasi — Universitas Ahmad Dahlan</p>
+        </section>
+
+        <div class="layout">
+            <div class="konten">
+                <section class="kotak" id="perkenalan">
+                    <h2>Perkenalan</h2>
+                    <p>Halo! Saya <strong>Franchisco Dabutar</strong>, biasa dipanggil Frans. Saya mahasiswa Sistem Informasi di Universitas Ahmad Dahlan. Saya sedang fokus kuliah dan membangun portofolio, dengan cita-cita berkarier di bidang <em>cyber security</em>.</p>
+                </section>
+
+                <section class="kotak" id="skill">
+                    <h2>Skill</h2>
+                    <ul>
+                        <li>HTML dan CSS dasar</li>
+                        <li>Git dan GitHub</li>
+                        <li>Analisis dan audit sistem informasi</li>
+                        <li>Manajemen layanan TI (ITIL 4)</li>
+                    </ul>
+                </section>
+            </div>
+
+            <aside class="sidebar">
+                <section class="kotak">
+                    <h2>Info Singkat</h2>
+                    <dl>
+                        <dt>Program Studi</dt>
+                        <dd>Sistem Informasi</dd>
+                        <dt>Universitas</dt>
+                        <dd>Universitas Ahmad Dahlan</dd>
+                        <dt>Minat</dt>
+                        <dd>Cyber security</dd>
+                    </dl>
+                </section>
+
+                <section class="kotak">
+                    <h2>Tautan</h2>
+                    <ul>
+                        <li><a href="https://uad.ac.id" target="_blank">Website kampus</a></li>
+                        <li><a href="about.html">Tentang saya</a></li>
+                        <li><a href="contact.html">Hubungi saya</a></li>
+                    </ul>
+                </section>
+            </aside>
+        </div>
+
+        <section id="portfolio">
+            <h2>Pengalaman dan Portofolio</h2>
+            <div class="card-grid">
+                <article class="card">
+                    <p class="label">ITIL 4</p>
+                    <h3>Audit Mini Layanan TI</h3>
+                    <p>Tugas kelompok mengaudit layanan e-learning kampus menggunakan kerangka kerja ITIL 4, lengkap dengan rekomendasi perbaikan.</p>
+                </article>
+
+                <article class="card">
+                    <p class="label">Pengujian</p>
+                    <h3>Uji Bug Website TokoKampus</h3>
+                    <p>Proyek kuliah menguji ulang website TokoKampus, mencatat bug yang ditemukan ke dalam laporan, dan menganalisisnya.</p>
+                </article>
+
+                <article class="card">
+                    <p class="label">Web</p>
+                    <h3>Website Profil Pribadi</h3>
+                    <p>Website profil tiga halaman yang dibuat dengan HTML dan CSS, bertema warna konsisten, berlayout responsif, dan dipublikasikan lewat GitHub Pages.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026 Franchisco Dabutar</p>
+            <p>Dibuat untuk mata kuliah Teknologi Web</p>
+            <ul class="footer-links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
-        </nav>
-    </header>
-
-    <main>
-        <section id="perkenalan">
-            <h2>Perkenalan</h2>
-            <p>Halo! Saya <strong>Franchisco Dabutar</strong>, biasa dipanggil Frans. Saya mahasiswa Sistem Informasi di Universitas Ahmad Dahlan. Saya sedang fokus kuliah dan membangun portofolio, dengan cita-cita berkarier di bidang <em>cyber security</em>.</p>
-        </section>
-
-        <section id="skill">
-            <h2>Skill</h2>
-            <ul>
-                <li>HTML dan CSS dasar</li>
-                <li>Git dan GitHub</li>
-                <li>Analisis dan audit sistem informasi</li>
-                <li>Manajemen layanan TI (ITIL 4)</li>
-            </ul>
-        </section>
-
-        <section id="portfolio">
-            <h2>Pengalaman dan Portofolio</h2>
-
-            <article>
-                <h3>Audit Mini Layanan TI</h3>
-                <p>Tugas kelompok mengaudit layanan e-learning kampus menggunakan kerangka kerja ITIL 4, lengkap dengan rekomendasi perbaikan.</p>
-            </article>
-
-            <article>
-                <h3>Uji Bug Website TokoKampus</h3>
-                <p>Proyek kuliah menguji ulang website TokoKampus, mencatat bug yang ditemukan ke dalam laporan, dan menganalisisnya.</p>
-            </article>
-        </section>
-    </main>
-
-    <footer>
-        <p>&copy; 2026 Franchisco Dabutar. Dibuat untuk mata kuliah Teknologi Web.</p>
+        </div>
     </footer>
 </body>
 </html>

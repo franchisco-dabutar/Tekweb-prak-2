@@ -1,6 +1,6 @@
 /* === Palet Warna ===
    Primary:    #2c3e50  (biru gelap: header, footer, judul)
-   Secondary:  #3498db  (biru terang: link, tombol, fokus)
+   Secondary:  #3498db  (biru terang: link, tombol, fokus, hover)
    Accent:     #e74c3c  (merah: garis hiasan, border foto)
    Text:       #333333  (teks utama)
    Background: #f8f9fa  (latar halaman)
@@ -9,98 +9,158 @@
 /* Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
 
-/* ---------- Dasar (selector elemen) ---------- */
+:root {
+    --primary: #2c3e50;
+    --secondary: #3498db;
+    --accent: #e74c3c;
+    --text: #333333;
+    --background: #f8f9fa;
+}
+
+/* ==========================================================
+   BASE (MOBILE) — semua style dasar ditulis untuk layar kecil
+   ========================================================== */
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 body {
     font-family: 'Poppins', Arial, sans-serif;
-    color: #333333;
-    background-color: #f8f9fa;
+    color: var(--text);
+    background-color: var(--background);
     line-height: 1.7;
     margin: 0;
 }
 
+/* Gambar responsif */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
 h1, h2, h3 {
-    color: #2c3e50;
+    color: var(--primary);
+    line-height: 1.3;
 }
 
 a {
-    color: #3498db;
+    color: var(--secondary);
 }
 
 a:hover {
-    color: #e74c3c;
+    color: var(--accent);
 }
 
-/* ---------- Header dan Navigasi ---------- */
-header {
-    background-color: #2c3e50;
+/* Pembungkus konten: satu kolom penuh di mobile */
+.container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+/* ---------- Header dan Navbar (Flexbox) ---------- */
+.site-header {
+    background-color: var(--primary);
     color: #ffffff;
-    text-align: center;
-    padding: 24px 16px 16px;
 }
 
-header h1 {
+.navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.logo {
     color: #ffffff;
-    margin: 12px 0 4px;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-decoration: none;
 }
 
-header p {
-    margin: 0 0 12px;
+.logo:hover {
+    color: var(--secondary);
 }
 
-nav ul {
+/* Checkbox hack untuk menu hamburger */
+.menu-toggle {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+}
+
+.hamburger {
+    font-size: 1.8rem;
+    line-height: 1;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.hamburger:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.menu-toggle:focus-visible + .hamburger {
+    outline: 2px solid #ffffff;
+}
+
+.menu {
+    display: none;
+    flex-basis: 100%;
+}
+
+.menu-toggle:checked ~ .menu {
+    display: block;
+}
+
+.menu ul {
     list-style: none;
-    margin: 12px 0 0;
+    margin: 8px 0 0;
     padding: 0;
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 8px;
+    flex-direction: column;
+    gap: 4px;
 }
 
-nav a {
+.menu a {
     display: block;
+    padding: 10px 14px;
     color: #ffffff;
     text-decoration: none;
     font-weight: 600;
-    padding: 8px 20px;
     border-radius: 4px;
     transition: background-color 0.3s;
 }
 
-nav a:hover {
-    background-color: #3498db;
+.menu a:hover,
+.menu a[aria-current="page"] {
+    background-color: var(--secondary);
     color: #ffffff;
-}
-
-/* ---------- Foto profil (selector class) ---------- */
-.foto-profil {
-    width: 150px;
-    height: 150px;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 4px solid #e74c3c;
 }
 
 /* ---------- Konten ---------- */
 main {
-    max-width: 900px;
-    margin: 24px auto;
-    padding: 0 16px;
+    padding-top: 20px;
+    padding-bottom: 8px;
 }
 
-section {
+.judul-halaman {
+    margin-top: 0;
+}
+
+.kotak {
     background-color: #ffffff;
-    padding: 16px 24px;
+    padding: 16px 20px;
     margin-bottom: 20px;
     border-radius: 8px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
-}
-
-article {
-    border-left: 4px solid #3498db;
-    padding: 4px 16px;
-    margin: 16px 0;
-    background-color: #f8f9fa;
 }
 
 /* Garis hiasan di bawah judul section (pseudo-element) */
@@ -110,20 +170,54 @@ section h2::after {
     width: 60px;
     height: 3px;
     margin-top: 6px;
-    background-color: #e74c3c;
+    background-color: var(--accent);
 }
 
-/* Selector id */
-#perkenalan {
-    border-top: 4px solid #3498db;
+section h2 {
+    margin-top: 0;
 }
 
-#biodata dt {
+/* Layout: mobile satu kolom (konten lalu sidebar) */
+.layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0 20px;
+}
+
+/* Hero di halaman Home */
+.hero {
+    text-align: center;
+}
+
+.hero h1 {
+    margin: 12px 0 0;
+}
+
+.hero .sub {
+    margin: 0;
+    color: var(--secondary);
     font-weight: 600;
-    color: #2c3e50;
 }
 
-#biodata dd {
+.foto-profil {
+    width: 150px;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--accent);
+}
+
+#perkenalan {
+    border-top: 4px solid var(--secondary);
+}
+
+dt {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+dd {
     margin: 0 0 8px 0;
 }
 
@@ -135,16 +229,48 @@ figcaption {
     font-style: italic;
 }
 
-img {
-    max-width: 100%;
+/* ---------- Card grid: 1 kolom di mobile, otomatis jadi 2 dan 3 ---------- */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
 }
 
-iframe {
-    max-width: 100%;
-    border: 0;
+.card {
+    background-color: #ffffff;
+    border-top: 4px solid var(--secondary);
+    border-radius: 8px;
+    padding: 16px 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.12);
+}
+
+.card h3 {
+    margin-top: 0;
+}
+
+.card .label {
+    display: inline-block;
+    margin: 0;
+    padding: 2px 10px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: var(--accent);
+    border-radius: 12px;
 }
 
 /* ---------- Tabel ---------- */
+.tabel-wrap {
+    overflow-x: auto;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
@@ -163,11 +289,11 @@ th, td {
 }
 
 thead th {
-    background-color: #2c3e50;
+    background-color: var(--primary);
     color: #ffffff;
 }
 
-/* Zebra striping (pseudo-class) */
+/* Zebra striping */
 tbody tr:nth-child(even) {
     background-color: #eaf2f8;
 }
@@ -179,6 +305,23 @@ tbody tr:hover {
 tfoot td {
     background-color: #f2f2f2;
     font-weight: 600;
+}
+
+/* ---------- Embed (video dan peta) ---------- */
+iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    border: 0;
+}
+
+.video {
+    aspect-ratio: 16 / 9;
+}
+
+.peta {
+    aspect-ratio: 4 / 3;
 }
 
 /* ---------- Form ---------- */
@@ -196,17 +339,15 @@ input, textarea, select {
     border-radius: 4px;
     font-family: inherit;
     font-size: 1rem;
-    box-sizing: border-box;
 }
 
-/* Radio dan checkbox tidak perlu selebar kolom */
 input[type="radio"], input[type="checkbox"] {
     width: auto;
     margin: 0 8px 0 0;
 }
 
 input:focus, textarea:focus, select:focus {
-    border-color: #3498db;
+    border-color: var(--secondary);
     outline: none;
     box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
 }
@@ -221,7 +362,7 @@ button {
 }
 
 button[type="submit"] {
-    background-color: #3498db;
+    background-color: var(--secondary);
     color: #ffffff;
 }
 
@@ -231,21 +372,104 @@ button[type="submit"]:hover {
 
 button[type="reset"] {
     background-color: #e0e0e0;
-    color: #333333;
+    color: var(--text);
 }
 
 button[type="reset"]:hover {
     background-color: #cfcfcf;
 }
 
-/* ---------- Footer ---------- */
-footer {
-    background-color: #2c3e50;
+/* ---------- Footer: mobile tersusun vertikal ---------- */
+.site-footer {
+    background-color: var(--primary);
     color: #ffffff;
-    text-align: center;
-    padding: 16px;
+    margin-top: 16px;
 }
 
-footer p {
+.footer-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    text-align: center;
+}
+
+.footer-inner p {
     margin: 0;
+}
+
+.footer-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 16px;
+}
+
+.footer-links a {
+    color: #ffffff;
+}
+
+.footer-links a:hover {
+    color: var(--secondary);
+}
+
+/* ==========================================================
+   TABLET (768px+) — menu horizontal, 2 kolom dengan Grid
+   ========================================================== */
+@media (min-width: 768px) {
+    .container {
+        max-width: 768px;
+        padding: 0 24px;
+    }
+
+    /* Navbar: logo di kiri, menu horizontal di kanan */
+    .hamburger {
+        display: none;
+    }
+
+    .menu {
+        display: block;
+        flex-basis: auto;
+    }
+
+    .menu ul {
+        flex-direction: row;
+        margin: 0;
+    }
+
+    /* Dua kolom: konten utama + sidebar */
+    .layout {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+
+    .peta {
+        aspect-ratio: 16 / 9;
+    }
+}
+
+/* ==========================================================
+   DESKTOP (1024px+) — konten lebih lebar, card 3 kolom
+   ========================================================== */
+@media (min-width: 1024px) {
+    .container {
+        max-width: 1100px;
+    }
+
+    .layout {
+        grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+    }
+
+    .foto-profil {
+        width: 180px;
+    }
+
+    /* Footer: tersusun horizontal */
+    .footer-inner {
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+    }
 }
