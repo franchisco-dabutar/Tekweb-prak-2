@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact — Franchisco Dabutar</title>
+</head>
+<body>
+    <header>
+        <h1>Hubungi Saya</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="form-kontak">
+            <h2>Form Kontak</h2>
+            <form action="#" method="post">
+                <label for="nama">Nama</label>
+                <input type="text" id="nama" name="nama" placeholder="Nama lengkap" required>
+
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="nama@email.com" required>
+
+                <label for="telepon">Nomor Telepon (opsional)</label>
+                <input type="tel" id="telepon" name="telepon" placeholder="08xxxxxxxxxx">
+
+                <label for="tanggal">Tanggal Pertemuan yang Diinginkan</label>
+                <input type="date" id="tanggal" name="tanggal">
+
+                <label for="subjek">Subjek</label>
+                <select id="subjek" name="subjek">
+                    <option value="pertanyaan">Pertanyaan</option>
+                    <option value="kolaborasi">Ajakan kolaborasi</option>
+                    <option value="saran">Saran</option>
+                    <option value="lainnya">Lainnya</option>
+                </select>
+
+                <p><strong>Metode balasan yang disukai:</strong></p>
+                <label><input type="radio" name="balasan" value="email" checked> Email</label>
+                <label><input type="radio" name="balasan" value="telepon"> Telepon</label>
+
+                <label><input type="checkbox" name="newsletter" value="ya"> Kirimi saya kabar terbaru</label>
+
+                <label for="pesan">Pesan</label>
+                <textarea id="pesan" name="pesan" rows="5" placeholder="Tulis pesan Anda di sini" required></textarea>
+
+                <p>
+                    <button type="submit">Kirim</button>
+                    <button type="reset">Reset</button>
+                </p>
+            </form>
+        </section>
+
+        <section id="sosmed">
+            <h2>Media Sosial</h2>
+            <ul>
+                <li><a href="https://github.com/franchisco-dabutar" target="_blank">GitHub</a></li>
+                <li><a href="https://www.instagram.com/frans12.__?jplx=MXU0ZDdsZHE2cjFtMg==" target="_blank">Instagram</a></li>
+            </ul>
+        </section>
+
+        <section id="lokasi">
+            <h2>Lokasi Kampus</h2>
+            <p>Universitas Ahmad Dahlan, Yogyakarta</p>
+            <iframe src="https://www.google.com/maps?q=Universitas+Ahmad+Dahlan+Kampus+4+Yogyakarta&amp;output=embed" width="600" height="400" allowfullscreen loading="lazy" title="Peta lokasi Universitas Ahmad Dahlan"></iframe>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Franchisco Dabutar. Dibuat untuk mata kuliah Teknologi Web.</p>
+    </footer>
+</body>
+</html>
